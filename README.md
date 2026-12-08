@@ -33,7 +33,36 @@ Then launch:
 sh train.sh
 ```
 
-All hyperparameters are configured directly in `train.sh`.
+`train.sh` is an example invocation. Pass the following arguments to
+`python -m src.train` to configure training.
+
+Use `--gradient_checkpointing` to enable checkpointing and
+`--no-gradient_checkpointing` to disable it (the default). Do not pass a
+`True` or `False` string.
+
+## Arguments
+
+| Argument | Default | Meaning |
+| --- | --- | --- |
+| `--model_name_or_path` | required | Model identifier or local path |
+| `--dataset_name` | required | Training dataset identifier |
+| `--output_dir` | `./oolel-small-finetuned` | Directory for saved weights |
+| `--hub_model_id` | `None` | Optional Hub repository |
+| `--attn_implementation` | `flash_attention_2` | Attention backend |
+| `--max_length` | `4096` | Maximum sequence length |
+| `--per_device_train_batch_size` | `2` | Training batch size per device |
+| `--per_device_eval_batch_size` | `2` | Evaluation batch size per device |
+| `--gradient_accumulation_steps` | `8` | Steps accumulated per update |
+| `--gradient_checkpointing, --no-gradient_checkpointing` | `False` | Enable or disable activation checkpointing |
+| `--learning_rate` | `2e-05` | Optimizer learning rate |
+| `--epochs` | `3` | Number of training epochs |
+| `--lr_scheduler_type` | `constant` | Learning-rate schedule |
+| `--warmup_ratio` | `0.05` | Fraction of warmup steps |
+| `--weight_decay` | `0.01` | Weight decay coefficient |
+| `--max_grad_norm` | `1.0` | Gradient clipping norm |
+| `--optim` | `adamw_torch_fused` | Optimizer implementation |
+| `--logging_steps` | `10` | Steps between log entries |
+| `--report_to` | `tensorboard` | Metrics reporting integration |
 
 ## Tests
 The unit suite covers deterministic dataset validation and training configuration;
