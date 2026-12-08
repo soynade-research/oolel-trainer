@@ -64,6 +64,8 @@ Use `--gradient_checkpointing` to enable checkpointing and
 | `--logging_steps` | `10` | Steps between log entries |
 | `--report_to` | `tensorboard` | Metrics reporting integration |
 
+Attention is set with `--attn_implementation` in `train.sh`: `flash_attention_2` is the default (it needs the `flash-attn` package installed above and a supported GPU); use `eager` instead if your hardware does not support FlashAttention.
+
 ## Tests
 The unit suite covers deterministic dataset validation and training configuration;
 it does not download models or datasets. Run it with:

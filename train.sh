@@ -3,7 +3,7 @@ HF_TOKEN=hf_XXXX python -m src.train \
     --dataset_name        "soynade-research/fineweb_synthetic" \
     --output_dir          "./output/oolel-small" \
     --hub_model_id        "soynade-research/oolel-lit-gemma" \
-    --attn_implementation "flash_attenteagerion_2" \
+    --attn_implementation "flash_attention_2" \
     --max_length          4096 \
     --per_device_train_batch_size   2 \
     --per_device_eval_batch_size    2 \
